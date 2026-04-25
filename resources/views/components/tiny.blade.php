@@ -16,8 +16,8 @@
         license_key:'gpl',
         height: 300,
         selector: 'textarea#{{ $id }}',
-        plugins: 'anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount',
-        toolbar: 'bold italic underline strikethrough | link image | align',
+        plugins: 'anchor image link lists code',
+        toolbar: 'bold italic underline strikethrough | link image | align code',
         content_style: `
           body{
             font-family:'Kode Mono', monospace;
