@@ -40,33 +40,8 @@
                     Conteúdo
                 </label>
 
-                {{-- Aqui vai o content - textarea - tinymce --}}
-                <!-- Place the first <script> tag in your HTML's <head> -->
-                <script src="https://cdn.tiny.cloud/1/g6fyqfff3wksyljiamxytie3pyg3rpmsf45d2fpb4ofrrr0u/tinymce/8/tinymce.min.js" referrerpolicy="origin" crossorigin="anonymous"></script>
-
-                <!-- Place the following <script> and <textarea> tags your HTML's <body> -->
-                <script>
-                  tinymce.init({
-                    menubar:false,
-                    skin:'oxide-dark',
-                    toolbar_mode:'wrap',
-                    height: 300,
-                    selector: 'textarea#content',
-                    plugins: 'anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount',
-                    toolbar: 'bold italic underline strikethrough | link image | align',
-                    content_style: `
-                      body{
-                        font-family:'Kode Mono', monospace;
-                        font-size:14pt;
-                      }
-                    `,
-                  });
-                </script>
-                <textarea id="content" name="content">
-                  Welcome to TinyMCE!
-                </textarea>
+                <x-tiny />
             </div>
-
 
             <button
                 class="w-full cursor-pointer bg-blue-600 hover:bg-blue-700 text-white rounded-xl py-3 font-medium"
