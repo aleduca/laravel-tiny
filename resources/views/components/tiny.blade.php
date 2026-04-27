@@ -68,7 +68,7 @@
         image_advtab:true,
         selector: 'textarea#{{ $id }}',
         plugins: 'anchor image link lists code',
-        toolbar: 'bold italic underline strikethrough | link image styles | align code',
+        toolbar: 'bold italic underline strikethrough| blocks | link image styles | align code',
         style_formats:[
           {
             title: 'Imagem com borda',
