@@ -1,6 +1,7 @@
 @props([
   'id' => 'content',
   'name' => 'content',
+  'height' => 400,
   'upload_url' => ''
 ])
 {{-- Aqui vai o content - textarea - tinymce --}}
@@ -59,15 +60,31 @@
         skin:'oxide-dark',
         toolbar_mode:'wrap',
         license_key:'gpl',
-        height: 300,
+        height: {{ $height }},
         // images_upload_url:'{{ $upload_url }}',
         images_upload_handler: image_upload_handler,
-        images_file_types:'jpg,jpeg',
+        images_file_types:'jpg,jpeg,png',
         automatic_uploads:true,
         image_advtab:true,
         selector: 'textarea#{{ $id }}',
         plugins: 'anchor image link lists code',
-        toolbar: 'bold italic underline strikethrough | link image | align code',
+        toolbar: 'bold italic underline strikethrough | link image styles | align code',
+        style_formats:[
+          {
+            title: 'Imagem com borda',
+            selector:'img',
+            styles:{
+              border: '2px solid #000'
+            }
+          },
+          {
+            title: 'Margem direita',
+            selector:'img',
+            styles:{
+              'margin-right':'10px'
+            }
+          }
+        ],
         content_style: `
           body{
             font-family:'Kode Mono', monospace;

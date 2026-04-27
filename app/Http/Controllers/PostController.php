@@ -34,7 +34,7 @@ class PostController extends Controller
 			[
 				'file' => [
 					'image',
-					'mimes:jpeg,jpg',
+					'mimes:jpeg,jpg,png',
 					'max:2048',
 				],
 			]
