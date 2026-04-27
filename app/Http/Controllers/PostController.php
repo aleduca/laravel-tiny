@@ -29,6 +29,10 @@ class PostController extends Controller
 
 	public function upload(Request $request)
 	{
-		//
+		$path = $request->file('file')->store('images', 'public');
+
+		return response()->json([
+			'location' => asset('storage/' . $path),
+		]);
 	}
 }

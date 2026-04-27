@@ -40,7 +40,7 @@
                     Conteúdo
                 </label>
 
-                <x-tiny />
+                <x-tiny upload_url="{{ route('post.upload') }}" />
             </div>
 
             <button

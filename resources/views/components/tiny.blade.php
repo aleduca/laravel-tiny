@@ -1,6 +1,7 @@
 @props([
   'id' => 'content',
-  'name' => 'content'
+  'name' => 'content',
+  'upload_url' => ''
 ])
 {{-- Aqui vai o content - textarea - tinymce --}}
 <!-- Place the first <script> tag in your HTML's <head> -->
@@ -15,6 +16,10 @@
         toolbar_mode:'wrap',
         license_key:'gpl',
         height: 300,
+        images_upload_url:'{{ $upload_url }}',
+        images_file_types:'jpg,jpeg,png',
+        automatic_uploads:true,
+        image_advtab:true,
         selector: 'textarea#{{ $id }}',
         plugins: 'anchor image link lists code',
         toolbar: 'bold italic underline strikethrough | link image | align code',
