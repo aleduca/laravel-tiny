@@ -29,6 +29,23 @@ class PostController extends Controller
 
 	public function upload(Request $request)
 	{
+		$validator = validator(
+			$request->all(),
+			[
+				'file' => [
+					'image',
+					'mimes:jpeg,jpg',
+					'max:2048',
+				],
+			]
+		);
+
+		if ($validator->fails()) {
+			return response()->json([
+				'message' => $validator->errors()->first('file'),
+			], 422);
+		}
+
 		$path = $request->file('file')->store('images', 'public');
 
 		return response()->json([
